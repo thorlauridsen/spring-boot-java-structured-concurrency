@@ -16,22 +16,20 @@ import org.springframework.core.ResolvableType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
-/**
- * Service class for fetching travel details.
- * This is an example of how to utilize Structured Concurrency in Java
- * to optimize performance when executing multiple remote requests.
- * <p>
- * This service fetches data from three different endpoints:
- * - /hotels
- * - /flights
- * - /rentalcars
- * <p>
- * The data is fetched asynchronously using concurrency and synchronously without concurrency.
- * Both functions will measure the time it takes to fetch the data.
- * <p>
- * The provider subproject exposes endpoints for hotels, flights, and rental cars.
- * The endpoints have simulated delays to demonstrate the benefits of using coroutines.
- */
+/// Service class for fetching travel details.
+/// This is an example of how to utilize Structured Concurrency in Java
+/// to optimize performance when executing multiple remote requests.
+///
+/// This service fetches data from three different endpoints:
+/// - /hotels
+/// - /flights
+/// - /rentalcars
+///
+/// The data is fetched asynchronously using concurrency and synchronously without concurrency.
+/// Both functions will measure the time it takes to fetch the data.
+///
+/// The provider subproject exposes endpoints for hotels, flights, and rental cars.
+/// The endpoints have simulated delays to demonstrate the benefits of using coroutines.
 @RequiredArgsConstructor
 @Service
 @Slf4j
@@ -39,11 +37,9 @@ public class TravelService {
 
     private final RestClient restClient;
 
-    /**
-     * Get travel details synchronously.
-     *
-     * @return {@link TravelDetails} containing the fetched data.
-     */
+    /// Get travel details synchronously.
+    ///
+    /// @return [TravelDetails] containing the fetched data.
     public TravelDetails getSync() {
 
         log.info("Fetching travel details synchronously");
@@ -61,15 +57,13 @@ public class TravelService {
         return details;
     }
 
-    /**
-     * Get travel details asynchronously.
-     * <p>
-     * This will initiate three asynchronous requests
-     * to fetch data from the three different endpoints.
-     * The requests will be executed concurrently using {@link StructuredTaskScope}.
-     *
-     * @return {@link TravelDetails} containing the fetched data.
-     */
+    /// Get travel details asynchronously.
+    ///
+    /// This will initiate three asynchronous requests
+    /// to fetch data from the three different endpoints.
+    /// The requests will be executed concurrently using [StructuredTaskScope].
+    ///
+    /// @return [TravelDetails] containing the fetched data.
     public TravelDetails getAsync() throws InterruptedException {
 
         log.info("Fetching travel details asynchronously");
@@ -96,14 +90,12 @@ public class TravelService {
         }
     }
 
-    /**
-     * Generic method to fetch a list of elements from a given path using {@link RestClient}.
-     *
-     * @param path        The path to fetch the data from.
-     * @param elementType The type of the elements in the list.
-     * @param <T>         The type of the elements in the list.
-     * @return List of elements of type T.
-     */
+    /// Generic method to fetch a list of elements from a given path using [RestClient].
+    ///
+    /// @param path        The path to fetch the data from.
+    /// @param elementType The type of the elements in the list.
+    /// @param <T>         The type of the elements in the list.
+    /// @return List of elements of type T.
     private <T> List<T> fetchList(String path, Class<T> elementType) {
         log.info("Executing request HTTP GET {}", path);
 

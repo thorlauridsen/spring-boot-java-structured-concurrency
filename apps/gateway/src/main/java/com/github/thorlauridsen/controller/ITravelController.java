@@ -10,21 +10,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import static com.github.thorlauridsen.controller.BaseEndpoint.TRAVEL_BASE_ENDPOINT;
 
-/**
- * Travel controller interface.
- * This interface defines the endpoints for the travel controller.
- * It also defines the operations which will be used in the OpenAPI documentation.
- * The purpose of this interface is to separate the controller definition from the implementation.
- */
+/// Travel controller interface.
+/// This interface defines the endpoints for the travel controller.
+/// It also defines the operations which will be used in the OpenAPI documentation.
+/// The purpose of this interface is to separate the controller definition from the implementation.
 @Tag(name = "Travel Controller", description = "API for retrieving travel information")
 @RequestMapping(TRAVEL_BASE_ENDPOINT)
 public interface ITravelController {
 
-    /**
-     * Retrieve travel details asynchronously.
-     *
-     * @return {@link ResponseEntity} with {@link TravelDetails}.
-     */
+    /// Retrieve travel details asynchronously.
+    ///
+    /// @return [ResponseEntity] with [TravelDetails].
     @GetMapping("/async")
     @Operation(
             summary = "Retrieve travel details",
@@ -36,11 +32,9 @@ public interface ITravelController {
     )
     ResponseEntity<TravelDetails> getAsync() throws InterruptedException;
 
-    /**
-     * Retrieve travel details synchronously.
-     *
-     * @return {@link ResponseEntity} with {@link TravelDetails}.
-     */
+    /// Retrieve travel details synchronously.
+    ///
+    /// @return [ResponseEntity] with [TravelDetails].
     @GetMapping("/sync")
     @Operation(
             summary = "Retrieve travel details",

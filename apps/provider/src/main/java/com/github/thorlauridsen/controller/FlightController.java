@@ -8,35 +8,29 @@ import lombok.val;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Flight controller class.
- * This class implements the {@link IFlightController} interface and
- * overrides the methods defined in the interface with implementations.
- * The controller is responsible for handling flight requests and delegating to the service layer.
- */
+/// Flight controller class.
+/// This class implements the [IFlightController] interface and
+/// overrides the methods defined in the interface with implementations.
+/// The controller is responsible for handling flight requests and delegating to the service layer.
 @RestController
 @RequiredArgsConstructor
 public class FlightController implements IFlightController {
 
     private final FlightService flightService;
 
-    /**
-     * Retrieve all flights.
-     *
-     * @return {@link ResponseEntity} with a list of {@link Flight}.
-     */
+    /// Retrieve all flights.
+    ///
+    /// @return [ResponseEntity] with a list of [Flight].
     @Override
     public ResponseEntity<List<Flight>> getAll() throws InterruptedException {
         val list = flightService.findAll();
         return ResponseEntity.ok(list);
     }
 
-    /**
-     * Save a flight.
-     *
-     * @param flight Flight to save.
-     * @return {@link ResponseEntity} with the saved {@link Flight}.
-     */
+    /// Save a flight.
+    ///
+    /// @param flight Flight to save.
+    /// @return [ResponseEntity] with the saved [Flight].
     @Override
     public ResponseEntity<Flight> post(Flight flight) {
         val savedFlight = flightService.save(flight);

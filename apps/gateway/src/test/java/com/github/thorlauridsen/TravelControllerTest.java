@@ -78,9 +78,7 @@ class TravelControllerTest {
         assertEquals(TravelTestData.travelDetails, details);
     }
 
-    /**
-     * Setup WireMock stubs for the external services.
-     */
+    /// Setup WireMock stubs for the external services.
     void setupWireMockStubs() {
         val hotelsJson = jsonMapper.writeValueAsString(TravelTestData.hotels);
         val flightsJson = jsonMapper.writeValueAsString(TravelTestData.flights);

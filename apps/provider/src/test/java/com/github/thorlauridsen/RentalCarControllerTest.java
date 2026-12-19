@@ -25,10 +25,8 @@ import static com.github.thorlauridsen.controller.BaseEndpoint.RENTAL_CAR_BASE_E
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-/**
- * Test class for testing the RentalCarController.
- * A local Docker instance is required to run the tests as Testcontainers is used.
- */
+/// Test class for testing the RentalCarController.
+/// A local Docker instance is required to run the tests as Testcontainers is used.
 @ActiveProfiles("postgres")
 @AutoConfigureRestTestClient
 @SpringBootTest

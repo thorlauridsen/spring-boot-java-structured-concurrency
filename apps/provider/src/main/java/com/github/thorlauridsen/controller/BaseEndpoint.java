@@ -2,9 +2,7 @@ package com.github.thorlauridsen.controller;
 
 import lombok.experimental.UtilityClass;
 
-/**
- * This class contains the base endpoint constants for the various controllers.
- */
+/// This class contains the base endpoint constants for the various controllers.
 @UtilityClass
 public class BaseEndpoint {
     public static final String HOTEL_BASE_ENDPOINT = "/hotels";

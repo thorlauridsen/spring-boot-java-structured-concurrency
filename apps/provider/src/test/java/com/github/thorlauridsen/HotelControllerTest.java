@@ -25,10 +25,8 @@ import static com.github.thorlauridsen.controller.BaseEndpoint.HOTEL_BASE_ENDPOI
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-/**
- * Test class for testing the HotelController.
- * A local Docker instance is required to run the tests as Testcontainers is used.
- */
+/// Test class for testing the HotelController.
+/// A local Docker instance is required to run the tests as Testcontainers is used.
 @ActiveProfiles("postgres")
 @AutoConfigureRestTestClient
 @SpringBootTest

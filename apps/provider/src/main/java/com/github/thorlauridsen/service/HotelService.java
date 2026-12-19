@@ -8,11 +8,9 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
-/**
- * This service is responsible for:
- * - Saving hotels.
- * - Fetching hotels.
- */
+/// This service is responsible for:
+/// - Saving hotels.
+/// - Fetching hotels.
 @Slf4j
 @RequiredArgsConstructor
 @Service
@@ -20,23 +18,19 @@ public class HotelService {
 
     private final IHotelRepo hotelRepo;
 
-    /**
-     * Save a hotel.
-     *
-     * @param hotel {@link Hotel} to save.
-     * @return {@link Hotel} retrieved from database.
-     */
+    /// Save a hotel.
+    ///
+    /// @param hotel [Hotel] to save.
+    /// @return [Hotel] retrieved from database.
     public Hotel save(Hotel hotel) {
         log.info("Saving hotel {} to database...", hotel);
         return hotelRepo.save(hotel);
     }
 
-    /**
-     * Get all hotels.
-     * This function has an artificial delay of 2000ms to simulate a slow response.
-     *
-     * @return List of {@link Hotel}.
-     */
+    /// Get all hotels.
+    /// This function has an artificial delay of 2000ms to simulate a slow response.
+    ///
+    /// @return List of [Hotel].
     public List<Hotel> findAll() throws InterruptedException {
         log.info("Retrieving all hotels from database...");
 

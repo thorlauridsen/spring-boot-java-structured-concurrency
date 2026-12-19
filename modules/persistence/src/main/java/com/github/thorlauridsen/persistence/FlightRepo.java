@@ -8,16 +8,14 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Repository;
 
-/**
- * Flight repository facade class.
- * <p>
- * This class is a facade for the {@link FlightJpaRepo}.
- * A service class can use this facade to easily interact with the
- * repository without needing to know about the database entity {@link FlightEntity}.
- * <p>
- * It is annotated with {@link Repository} to allow Spring to automatically
- * detect it as a bean and inject it where needed.
- */
+/// Flight repository facade class.
+///
+/// This class is a facade for the [FlightJpaRepo].
+/// A service class can use this facade to easily interact with the
+/// repository without needing to know about the database entity [FlightEntity].
+///
+/// It is annotated with [Repository] to allow Spring to automatically
+/// detect it as a bean and inject it where needed.
 @Repository
 @RequiredArgsConstructor
 @Slf4j
@@ -25,13 +23,11 @@ public class FlightRepo implements IFlightRepo {
 
     private final FlightJpaRepo jpaRepo;
 
-    /**
-     * Save a flight.
-     * This will create a new {@link FlightEntity} and save it to the database.
-     *
-     * @param flight Input object for creating a flight.
-     * @return {@link Flight} model class.
-     */
+    /// Save a flight.
+    /// This will create a new [FlightEntity] and save it to the database.
+    ///
+    /// @param flight Input object for creating a flight.
+    /// @return [Flight] model class.
     @Override
     public Flight save(Flight flight) {
         log.info("Saving flight with number: {}", flight.flightNumber());
@@ -54,12 +50,10 @@ public class FlightRepo implements IFlightRepo {
         );
     }
 
-    /**
-     * Find all flights.
-     * This method will convert the list of {@link FlightEntity} to a list of {@link Flight} models.
-     *
-     * @return List of {@link Flight} model classes.
-     */
+    /// Find all flights.
+    /// This method will convert the list of [FlightEntity] to a list of [Flight] models.
+    ///
+    /// @return List of [Flight] model classes.
     @Override
     public List<Flight> findAll() {
         log.info("Fetching all flights");

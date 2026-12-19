@@ -14,21 +14,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import static com.github.thorlauridsen.controller.BaseEndpoint.RENTAL_CAR_BASE_ENDPOINT;
 
-/**
- * Rental car controller interface.
- * This interface defines the endpoints for the rental car controller.
- * It also defines the operations which will be used in the OpenAPI documentation.
- * The purpose of this interface is to separate the controller definition from the implementation.
- */
+/// Rental car controller interface.
+/// This interface defines the endpoints for the rental car controller.
+/// It also defines the operations which will be used in the OpenAPI documentation.
+/// The purpose of this interface is to separate the controller definition from the implementation.
 @Tag(name = "Rental Car Controller", description = "API for managing rental cars")
 @RequestMapping(RENTAL_CAR_BASE_ENDPOINT)
 public interface IRentalCarController {
 
-    /**
-     * Retrieve all rental cars.
-     *
-     * @return {@link ResponseEntity} with a list of {@link RentalCar}.
-     */
+    /// Retrieve all rental cars.
+    ///
+    /// @return [ResponseEntity] with a list of [RentalCar].
     @GetMapping
     @Operation(
             summary = "Retrieve all rental cars",
@@ -40,12 +36,10 @@ public interface IRentalCarController {
     )
     ResponseEntity<List<RentalCar>> getAll() throws InterruptedException;
 
-    /**
-     * Save a rental car.
-     *
-     * @param rentalCar RentalCar to save.
-     * @return {@link ResponseEntity} with the saved {@link RentalCar}.
-     */
+    /// Save a rental car.
+    ///
+    /// @param rentalCar RentalCar to save.
+    /// @return [ResponseEntity] with the saved [RentalCar].
     @PostMapping
     @Operation(
             summary = "Save a rental car",

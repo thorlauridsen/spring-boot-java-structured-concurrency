@@ -9,10 +9,8 @@ import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/**
- * Flight entity class.
- * Represents a flight with number, airline, origin, and destination.
- */
+/// Flight entity class.
+/// Represents a flight with number, airline, origin, and destination.
 @Entity
 @Getter
 @NoArgsConstructor
@@ -35,14 +33,12 @@ public class FlightEntity {
     @Column(nullable = false)
     private String destination;
 
-    /**
-     * Constructor for flight.
-     *
-     * @param flightNumber Flight number.
-     * @param airline Airline of the flight.
-     * @param origin Origin airport.
-     * @param destination Destination airport.
-     */
+    /// Constructor for flight.
+    ///
+    /// @param flightNumber Flight number.
+    /// @param airline Airline of the flight.
+    /// @param origin Origin airport.
+    /// @param destination Destination airport.
     public FlightEntity(String flightNumber, String airline, String origin, String destination) {
         this.flightNumber = flightNumber;
         this.airline = airline;

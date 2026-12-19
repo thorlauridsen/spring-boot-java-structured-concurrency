@@ -14,21 +14,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import static com.github.thorlauridsen.controller.BaseEndpoint.FLIGHT_BASE_ENDPOINT;
 
-/**
- * Flight controller interface.
- * This interface defines the endpoints for the flight controller.
- * It also defines the operations which will be used in the OpenAPI documentation.
- * The purpose of this interface is to separate the controller definition from the implementation.
- */
+/// Flight controller interface.
+/// This interface defines the endpoints for the flight controller.
+/// It also defines the operations which will be used in the OpenAPI documentation.
+/// The purpose of this interface is to separate the controller definition from the implementation.
 @Tag(name = "Flight Controller", description = "API for managing flights")
 @RequestMapping(FLIGHT_BASE_ENDPOINT)
 public interface IFlightController {
 
-    /**
-     * Retrieve all flights.
-     *
-     * @return {@link ResponseEntity} with a list of {@link Flight}.
-     */
+    /// Retrieve all flights.
+    ///
+    /// @return [ResponseEntity] with a list of [Flight].
     @GetMapping
     @Operation(
             summary = "Retrieve all flights",
@@ -40,12 +36,10 @@ public interface IFlightController {
     )
     ResponseEntity<List<Flight>> getAll() throws InterruptedException;
 
-    /**
-     * Save a flight.
-     *
-     * @param flight Flight to save.
-     * @return {@link ResponseEntity} with the saved {@link Flight}.
-     */
+    /// Save a flight.
+    ///
+    /// @param flight Flight to save.
+    /// @return [ResponseEntity] with the saved [Flight].
     @PostMapping
     @Operation(
             summary = "Save a flight",

@@ -8,11 +8,9 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
-/**
- * This service is responsible for:
- * - Saving rental cars.
- * - Fetching rental cars.
- */
+/// This service is responsible for:
+/// - Saving rental cars.
+/// - Fetching rental cars.
 @Slf4j
 @RequiredArgsConstructor
 @Service
@@ -20,23 +18,19 @@ public class RentalCarService {
 
     private final IRentalCarRepo rentalCarRepo;
 
-    /**
-     * Save a rental car.
-     *
-     * @param rentalCar {@link RentalCar} to save.
-     * @return {@link RentalCar} retrieved from database.
-     */
+    /// Save a rental car.
+    ///
+    /// @param rentalCar [RentalCar] to save.
+    /// @return [RentalCar] retrieved from database.
     public RentalCar save(RentalCar rentalCar) {
         log.info("Saving rental car {} to database...", rentalCar);
         return rentalCarRepo.save(rentalCar);
     }
 
-    /**
-     * Get all rental cars.
-     * This function has an artificial delay of 2000ms to simulate a slow response.
-     *
-     * @return List of {@link RentalCar}.
-     */
+    /// Get all rental cars.
+    /// This function has an artificial delay of 2000ms to simulate a slow response.
+    ///
+    /// @return List of [RentalCar].
     public List<RentalCar> findAll() throws InterruptedException {
         log.info("Retrieving all rental cars from database...");
 

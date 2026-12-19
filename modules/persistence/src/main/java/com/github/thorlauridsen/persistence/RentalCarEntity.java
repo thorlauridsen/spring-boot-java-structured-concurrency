@@ -9,10 +9,8 @@ import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/**
- * Rental car entity class.
- * Represents a rental car with company, model, and location.
- */
+/// Rental car entity class.
+/// Represents a rental car with company, model, and location.
 @Entity
 @Getter
 @NoArgsConstructor
@@ -32,13 +30,11 @@ public class RentalCarEntity {
     @Column(nullable = false)
     private String location;
 
-    /**
-     * Constructor for rental car.
-     *
-     * @param company Company renting out the car.
-     * @param carModel Model of the car.
-     * @param location Location of the car.
-     */
+    /// Constructor for rental car.
+    ///
+    /// @param company Company renting out the car.
+    /// @param carModel Model of the car.
+    /// @param location Location of the car.
     public RentalCarEntity(String company, String carModel, String location) {
         this.company = company;
         this.carModel = carModel;

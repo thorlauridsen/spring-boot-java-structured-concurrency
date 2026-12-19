@@ -9,10 +9,8 @@ import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/**
- * Hotel entity class.
- * Represents a hotel with name, location, and rating.
- */
+/// Hotel entity class.
+/// Represents a hotel with name, location, and rating.
 @Entity
 @Getter
 @NoArgsConstructor
@@ -32,13 +30,11 @@ public class HotelEntity {
     @Column(nullable = false)
     private double rating;
 
-    /**
-     * Constructor for hotel.
-     *
-     * @param name     Name of the hotel.
-     * @param location Location of the hotel.
-     * @param rating   Rating of the hotel.
-     */
+    /// Constructor for hotel.
+    ///
+    /// @param name     Name of the hotel.
+    /// @param location Location of the hotel.
+    /// @param rating   Rating of the hotel.
     public HotelEntity(String name, String location, double rating) {
         this.name = name;
         this.location = location;
