@@ -18,31 +18,31 @@ import static com.github.thorlauridsen.controller.BaseEndpoint.TRAVEL_BASE_ENDPO
 @RequestMapping(TRAVEL_BASE_ENDPOINT)
 public interface ITravelController {
 
-    /// Retrieve travel details asynchronously.
-    ///
-    /// @return [ResponseEntity] with [TravelDetails].
-    @GetMapping("/async")
-    @Operation(
-            summary = "Retrieve travel details",
-            description = "Retrieve travel details"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Successfully retrieved travel details"
-    )
-    ResponseEntity<TravelDetails> getAsync() throws InterruptedException;
+	/// Retrieve travel details asynchronously.
+	///
+	/// @return [ResponseEntity] with [TravelDetails].
+	@GetMapping("/async")
+	@Operation(
+		summary = "Retrieve travel details",
+		description = "Retrieve travel details"
+	)
+	@ApiResponse(
+		responseCode = "200",
+		description = "Successfully retrieved travel details"
+	)
+	ResponseEntity<TravelDetails> getAsync() throws InterruptedException;
 
-    /// Retrieve travel details synchronously.
-    ///
-    /// @return [ResponseEntity] with [TravelDetails].
-    @GetMapping("/sync")
-    @Operation(
-            summary = "Retrieve travel details",
-            description = "Retrieve travel details"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Successfully retrieved travel details"
-    )
-    ResponseEntity<TravelDetails> getSync();
+	/// Retrieve travel details synchronously.
+	///
+	/// @return [ResponseEntity] with [TravelDetails].
+	@GetMapping("/sync")
+	@Operation(
+		summary = "Retrieve travel details",
+		description = "Retrieve travel details"
+	)
+	@ApiResponse(
+		responseCode = "200",
+		description = "Successfully retrieved travel details"
+	)
+	ResponseEntity<TravelDetails> getSync();
 }

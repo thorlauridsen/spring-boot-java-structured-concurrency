@@ -8,8 +8,9 @@ import java.util.List;
 /// @param hotels     List of hotels.
 /// @param rentalCars List of rental cars.
 public record TravelDetails(
-        List<Flight> flights,
-        List<Hotel> hotels,
-        List<RentalCar> rentalCars
+	List<Flight> flights,
+	List<Hotel> hotels,
+	List<RentalCar> rentalCars
 ) {
+
 }

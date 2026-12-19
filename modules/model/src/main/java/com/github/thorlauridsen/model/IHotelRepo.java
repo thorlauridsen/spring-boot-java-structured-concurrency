@@ -8,12 +8,14 @@ import java.util.List;
 /// This interface makes it easier to swap out the implementation of the repository if needed.
 public interface IHotelRepo {
 
-    /// Save a hotel to the database.
-    /// @param hotel Hotel to save.
-    /// @return Hotel retrieved from database.
-    Hotel save(Hotel hotel);
+	/// Save a hotel to the database.
+	///
+	/// @param hotel Hotel to save.
+	/// @return Hotel retrieved from database.
+	Hotel save(Hotel hotel);
 
-    /// Get all hotels from the database.
-    /// @return List of Hotel
-    List<Hotel> findAll();
+	/// Get all hotels from the database.
+	///
+	/// @return List of Hotel
+	List<Hotel> findAll();
 }

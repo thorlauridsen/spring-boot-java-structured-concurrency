@@ -22,32 +22,32 @@ import static com.github.thorlauridsen.controller.BaseEndpoint.HOTEL_BASE_ENDPOI
 @RequestMapping(HOTEL_BASE_ENDPOINT)
 public interface IHotelController {
 
-    /// Retrieve all hotels.
-    ///
-    /// @return [ResponseEntity] with a list of [Hotel].
-    @GetMapping
-    @Operation(
-            summary = "Retrieve all hotels",
-            description = "Retrieve all hotels"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Successfully retrieved hotels"
-    )
-    ResponseEntity<List<Hotel>> getAll() throws InterruptedException;
+	/// Retrieve all hotels.
+	///
+	/// @return [ResponseEntity] with a list of [Hotel].
+	@GetMapping
+	@Operation(
+		summary = "Retrieve all hotels",
+		description = "Retrieve all hotels"
+	)
+	@ApiResponse(
+		responseCode = "200",
+		description = "Successfully retrieved hotels"
+	)
+	ResponseEntity<List<Hotel>> getAll() throws InterruptedException;
 
-    /// Save a hotel.
-    ///
-    /// @param hotel Hotel to save.
-    /// @return [ResponseEntity] with the saved [Hotel].
-    @PostMapping
-    @Operation(
-            summary = "Save a hotel",
-            description = "Save a hotel"
-    )
-    @ApiResponse(
-            responseCode = "201",
-            description = "Hotel successfully created"
-    )
-    ResponseEntity<Hotel> post(@Valid @RequestBody Hotel hotel);
+	/// Save a hotel.
+	///
+	/// @param hotel Hotel to save.
+	/// @return [ResponseEntity] with the saved [Hotel].
+	@PostMapping
+	@Operation(
+		summary = "Save a hotel",
+		description = "Save a hotel"
+	)
+	@ApiResponse(
+		responseCode = "201",
+		description = "Hotel successfully created"
+	)
+	ResponseEntity<Hotel> post(@Valid @RequestBody Hotel hotel);
 }

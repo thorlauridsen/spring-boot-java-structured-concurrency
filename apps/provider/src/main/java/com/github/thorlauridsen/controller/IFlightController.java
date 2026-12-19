@@ -22,32 +22,32 @@ import static com.github.thorlauridsen.controller.BaseEndpoint.FLIGHT_BASE_ENDPO
 @RequestMapping(FLIGHT_BASE_ENDPOINT)
 public interface IFlightController {
 
-    /// Retrieve all flights.
-    ///
-    /// @return [ResponseEntity] with a list of [Flight].
-    @GetMapping
-    @Operation(
-            summary = "Retrieve all flights",
-            description = "Retrieve all flights"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Successfully retrieved flights"
-    )
-    ResponseEntity<List<Flight>> getAll() throws InterruptedException;
+	/// Retrieve all flights.
+	///
+	/// @return [ResponseEntity] with a list of [Flight].
+	@GetMapping
+	@Operation(
+		summary = "Retrieve all flights",
+		description = "Retrieve all flights"
+	)
+	@ApiResponse(
+		responseCode = "200",
+		description = "Successfully retrieved flights"
+	)
+	ResponseEntity<List<Flight>> getAll() throws InterruptedException;
 
-    /// Save a flight.
-    ///
-    /// @param flight Flight to save.
-    /// @return [ResponseEntity] with the saved [Flight].
-    @PostMapping
-    @Operation(
-            summary = "Save a flight",
-            description = "Save a flight"
-    )
-    @ApiResponse(
-            responseCode = "201",
-            description = "Flight successfully created"
-    )
-    ResponseEntity<Flight> post(@Valid @RequestBody Flight flight);
+	/// Save a flight.
+	///
+	/// @param flight Flight to save.
+	/// @return [ResponseEntity] with the saved [Flight].
+	@PostMapping
+	@Operation(
+		summary = "Save a flight",
+		description = "Save a flight"
+	)
+	@ApiResponse(
+		responseCode = "201",
+		description = "Flight successfully created"
+	)
+	ResponseEntity<Flight> post(@Valid @RequestBody Flight flight);
 }

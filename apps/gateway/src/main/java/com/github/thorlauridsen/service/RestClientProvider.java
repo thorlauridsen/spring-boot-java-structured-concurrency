@@ -12,17 +12,17 @@ import org.springframework.web.client.RestClient;
 @RequiredArgsConstructor
 public class RestClientProvider {
 
-    private final GatewayConfig gatewayConfig;
+	private final GatewayConfig gatewayConfig;
 
-    /// Bean for providing a configured [RestClient].
-    /// It sets the base URL based on the target URL from application.yml.
-    ///
-    /// @param builder [RestClient.Builder] instance.
-    /// @return Configured [RestClient].
-    @Bean
-    public RestClient restClient(RestClient.Builder builder) {
-        return builder
-                .baseUrl(gatewayConfig.getTargetUrl())
-                .build();
-    }
+	/// Bean for providing a configured [RestClient].
+	/// It sets the base URL based on the target URL from application.yml.
+	///
+	/// @param builder [RestClient.Builder] instance.
+	/// @return Configured [RestClient].
+	@Bean
+	public RestClient restClient(RestClient.Builder builder) {
+		return builder
+			.baseUrl(gatewayConfig.getTargetUrl())
+			.build();
+	}
 }

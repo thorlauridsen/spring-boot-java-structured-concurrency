@@ -16,28 +16,28 @@ import org.springframework.stereotype.Service;
 @Service
 public class RentalCarService {
 
-    private final IRentalCarRepo rentalCarRepo;
+	private final IRentalCarRepo rentalCarRepo;
 
-    /// Save a rental car.
-    ///
-    /// @param rentalCar [RentalCar] to save.
-    /// @return [RentalCar] retrieved from database.
-    public RentalCar save(RentalCar rentalCar) {
-        log.info("Saving rental car {} to database...", rentalCar);
-        return rentalCarRepo.save(rentalCar);
-    }
+	/// Save a rental car.
+	///
+	/// @param rentalCar [RentalCar] to save.
+	/// @return [RentalCar] retrieved from database.
+	public RentalCar save(RentalCar rentalCar) {
+		log.info("Saving rental car {} to database...", rentalCar);
+		return rentalCarRepo.save(rentalCar);
+	}
 
-    /// Get all rental cars.
-    /// This function has an artificial delay of 2000ms to simulate a slow response.
-    ///
-    /// @return List of [RentalCar].
-    public List<RentalCar> findAll() throws InterruptedException {
-        log.info("Retrieving all rental cars from database...");
+	/// Get all rental cars.
+	/// This function has an artificial delay of 2000ms to simulate a slow response.
+	///
+	/// @return List of [RentalCar].
+	public List<RentalCar> findAll() throws InterruptedException {
+		log.info("Retrieving all rental cars from database...");
 
-        val rentalCars = rentalCarRepo.findAll();
-        Thread.sleep(2000);
+		val rentalCars = rentalCarRepo.findAll();
+		Thread.sleep(2000);
 
-        log.info("Found {} rental cars", rentalCars.size());
-        return rentalCars;
-    }
+		log.info("Found {} rental cars", rentalCars.size());
+		return rentalCars;
+	}
 }

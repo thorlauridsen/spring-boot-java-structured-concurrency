@@ -34,62 +34,62 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class FlightControllerTest {
 
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
+	@Container
+	@ServiceConnection
+	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
 
-    @Autowired
-    private RestTestClient restTestClient;
+	@Autowired
+	private RestTestClient restTestClient;
 
-    @Autowired
-    private JsonMapper jsonMapper;
+	@Autowired
+	private JsonMapper jsonMapper;
 
-    @Test
-    @Order(1)
-    void getAllFlights_success() {
+	@Test
+	@Order(1)
+	void getAllFlights_success() {
 
-        val typeReference = new ParameterizedTypeReference<@NotNull List<Flight>>() {
-        };
+		val typeReference = new ParameterizedTypeReference<@NotNull List<Flight>>() {
+		};
 
-        val flights = restTestClient.get()
-                .uri(FLIGHT_BASE_ENDPOINT)
-                .accept(MediaType.APPLICATION_JSON)
-                .exchange()
-                .expectStatus().isOk()
-                .expectBody(typeReference)
-                .returnResult()
-                .getResponseBody();
+		val flights = restTestClient.get()
+			.uri(FLIGHT_BASE_ENDPOINT)
+			.accept(MediaType.APPLICATION_JSON)
+			.exchange()
+			.expectStatus().isOk()
+			.expectBody(typeReference)
+			.returnResult()
+			.getResponseBody();
 
-        assertNotNull(flights);
-        assertEquals(3, flights.size());
-    }
+		assertNotNull(flights);
+		assertEquals(3, flights.size());
+	}
 
-    @Test
-    @Order(2)
-    void saveFlight_success() {
+	@Test
+	@Order(2)
+	void saveFlight_success() {
 
-        val flight = new Flight(
-                "XY999",
-                "New Airline",
-                "New Origin",
-                "New Destination"
-        );
-        val json = jsonMapper.writeValueAsString(flight);
+		val flight = new Flight(
+			"XY999",
+			"New Airline",
+			"New Origin",
+			"New Destination"
+		);
+		val json = jsonMapper.writeValueAsString(flight);
 
-        val saved = restTestClient.post()
-                .uri(FLIGHT_BASE_ENDPOINT)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(json)
-                .exchange()
-                .expectStatus().isOk()
-                .expectBody(Flight.class)
-                .returnResult()
-                .getResponseBody();
+		val saved = restTestClient.post()
+			.uri(FLIGHT_BASE_ENDPOINT)
+			.contentType(MediaType.APPLICATION_JSON)
+			.body(json)
+			.exchange()
+			.expectStatus().isOk()
+			.expectBody(Flight.class)
+			.returnResult()
+			.getResponseBody();
 
-        assertNotNull(saved);
-        assertEquals(flight.flightNumber(), saved.flightNumber());
-        assertEquals(flight.airline(), saved.airline());
-        assertEquals(flight.origin(), saved.origin());
-        assertEquals(flight.destination(), saved.destination());
-    }
+		assertNotNull(saved);
+		assertEquals(flight.flightNumber(), saved.flightNumber());
+		assertEquals(flight.airline(), saved.airline());
+		assertEquals(flight.origin(), saved.origin());
+		assertEquals(flight.destination(), saved.destination());
+	}
 }

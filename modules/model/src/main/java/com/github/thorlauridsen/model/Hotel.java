@@ -6,8 +6,9 @@ package com.github.thorlauridsen.model;
 /// @param location Location of the hotel.
 /// @param rating   Rating of the hotel.
 public record Hotel(
-        String name,
-        String location,
-        double rating
+	String name,
+	String location,
+	double rating
 ) {
+
 }

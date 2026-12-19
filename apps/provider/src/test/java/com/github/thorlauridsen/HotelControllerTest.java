@@ -34,56 +34,56 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class HotelControllerTest {
 
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
+	@Container
+	@ServiceConnection
+	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
 
-    @Autowired
-    private RestTestClient restTestClient;
+	@Autowired
+	private RestTestClient restTestClient;
 
-    @Autowired
-    private JsonMapper jsonMapper;
+	@Autowired
+	private JsonMapper jsonMapper;
 
-    @Test
-    @Order(1)
-    void getAllHotels_success() {
+	@Test
+	@Order(1)
+	void getAllHotels_success() {
 
-        val typeReference = new ParameterizedTypeReference<@NotNull List<Hotel>>() {
-        };
+		val typeReference = new ParameterizedTypeReference<@NotNull List<Hotel>>() {
+		};
 
-        val hotels = restTestClient.get()
-                .uri(HOTEL_BASE_ENDPOINT)
-                .accept(MediaType.APPLICATION_JSON)
-                .exchange()
-                .expectStatus().isOk()
-                .expectBody(typeReference)
-                .returnResult()
-                .getResponseBody();
+		val hotels = restTestClient.get()
+			.uri(HOTEL_BASE_ENDPOINT)
+			.accept(MediaType.APPLICATION_JSON)
+			.exchange()
+			.expectStatus().isOk()
+			.expectBody(typeReference)
+			.returnResult()
+			.getResponseBody();
 
-        assertNotNull(hotels);
-        assertEquals(3, hotels.size());
-    }
+		assertNotNull(hotels);
+		assertEquals(3, hotels.size());
+	}
 
-    @Test
-    @Order(2)
-    void saveHotel_success() {
+	@Test
+	@Order(2)
+	void saveHotel_success() {
 
-        val hotel = new Hotel("New Hotel", "New Location", 5.0);
-        val json = jsonMapper.writeValueAsString(hotel);
+		val hotel = new Hotel("New Hotel", "New Location", 5.0);
+		val json = jsonMapper.writeValueAsString(hotel);
 
-        val saved = restTestClient.post()
-                .uri(HOTEL_BASE_ENDPOINT)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(json)
-                .exchange()
-                .expectStatus().isOk()
-                .expectBody(Hotel.class)
-                .returnResult()
-                .getResponseBody();
+		val saved = restTestClient.post()
+			.uri(HOTEL_BASE_ENDPOINT)
+			.contentType(MediaType.APPLICATION_JSON)
+			.body(json)
+			.exchange()
+			.expectStatus().isOk()
+			.expectBody(Hotel.class)
+			.returnResult()
+			.getResponseBody();
 
-        assertNotNull(saved);
-        assertEquals(hotel.name(), saved.name());
-        assertEquals(hotel.location(), saved.location());
-        assertEquals(hotel.rating(), saved.rating());
-    }
+		assertNotNull(saved);
+		assertEquals(hotel.name(), saved.name());
+		assertEquals(hotel.location(), saved.location());
+		assertEquals(hotel.rating(), saved.rating());
+	}
 }

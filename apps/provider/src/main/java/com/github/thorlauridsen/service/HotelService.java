@@ -16,28 +16,28 @@ import org.springframework.stereotype.Service;
 @Service
 public class HotelService {
 
-    private final IHotelRepo hotelRepo;
+	private final IHotelRepo hotelRepo;
 
-    /// Save a hotel.
-    ///
-    /// @param hotel [Hotel] to save.
-    /// @return [Hotel] retrieved from database.
-    public Hotel save(Hotel hotel) {
-        log.info("Saving hotel {} to database...", hotel);
-        return hotelRepo.save(hotel);
-    }
+	/// Save a hotel.
+	///
+	/// @param hotel [Hotel] to save.
+	/// @return [Hotel] retrieved from database.
+	public Hotel save(Hotel hotel) {
+		log.info("Saving hotel {} to database...", hotel);
+		return hotelRepo.save(hotel);
+	}
 
-    /// Get all hotels.
-    /// This function has an artificial delay of 2000ms to simulate a slow response.
-    ///
-    /// @return List of [Hotel].
-    public List<Hotel> findAll() throws InterruptedException {
-        log.info("Retrieving all hotels from database...");
+	/// Get all hotels.
+	/// This function has an artificial delay of 2000ms to simulate a slow response.
+	///
+	/// @return List of [Hotel].
+	public List<Hotel> findAll() throws InterruptedException {
+		log.info("Retrieving all hotels from database...");
 
-        val hotels = hotelRepo.findAll();
-        Thread.sleep(2000);
+		val hotels = hotelRepo.findAll();
+		Thread.sleep(2000);
 
-        log.info("Found {} hotels", hotels.size());
-        return hotels;
-    }
+		log.info("Found {} hotels", hotels.size());
+		return hotels;
+	}
 }

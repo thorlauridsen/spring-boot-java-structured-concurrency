@@ -16,24 +16,24 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class RentalCarController implements IRentalCarController {
 
-    private final RentalCarService rentalCarService;
+	private final RentalCarService rentalCarService;
 
-    /// Retrieve all rental cars.
-    ///
-    /// @return [ResponseEntity] with a list of [RentalCar].
-    @Override
-    public ResponseEntity<List<RentalCar>> getAll() throws InterruptedException {
-        val list = rentalCarService.findAll();
-        return ResponseEntity.ok(list);
-    }
+	/// Retrieve all rental cars.
+	///
+	/// @return [ResponseEntity] with a list of [RentalCar].
+	@Override
+	public ResponseEntity<List<RentalCar>> getAll() throws InterruptedException {
+		val list = rentalCarService.findAll();
+		return ResponseEntity.ok(list);
+	}
 
-    /// Save a rental car.
-    ///
-    /// @param rentalCar RentalCar to save.
-    /// @return [ResponseEntity] with the saved [RentalCar].
-    @Override
-    public ResponseEntity<RentalCar> post(RentalCar rentalCar) {
-        val savedRentalCar = rentalCarService.save(rentalCar);
-        return ResponseEntity.ok(savedRentalCar);
-    }
+	/// Save a rental car.
+	///
+	/// @param rentalCar RentalCar to save.
+	/// @return [ResponseEntity] with the saved [RentalCar].
+	@Override
+	public ResponseEntity<RentalCar> post(RentalCar rentalCar) {
+		val savedRentalCar = rentalCarService.save(rentalCar);
+		return ResponseEntity.ok(savedRentalCar);
+	}
 }

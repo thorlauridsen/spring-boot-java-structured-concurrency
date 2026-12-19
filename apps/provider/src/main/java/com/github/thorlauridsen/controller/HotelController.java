@@ -16,24 +16,24 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class HotelController implements IHotelController {
 
-    private final HotelService hotelService;
+	private final HotelService hotelService;
 
-    /// Retrieve all hotels.
-    ///
-    /// @return [ResponseEntity] with a list of [Hotel].
-    @Override
-    public ResponseEntity<List<Hotel>> getAll() throws InterruptedException {
-        val list = hotelService.findAll();
-        return ResponseEntity.ok(list);
-    }
+	/// Retrieve all hotels.
+	///
+	/// @return [ResponseEntity] with a list of [Hotel].
+	@Override
+	public ResponseEntity<List<Hotel>> getAll() throws InterruptedException {
+		val list = hotelService.findAll();
+		return ResponseEntity.ok(list);
+	}
 
-    /// Save a hotel.
-    ///
-    /// @param hotel Hotel to save.
-    /// @return [ResponseEntity] with the saved [Hotel].
-    @Override
-    public ResponseEntity<Hotel> post(Hotel hotel) {
-        val savedHotel = hotelService.save(hotel);
-        return ResponseEntity.ok(savedHotel);
-    }
+	/// Save a hotel.
+	///
+	/// @param hotel Hotel to save.
+	/// @return [ResponseEntity] with the saved [Hotel].
+	@Override
+	public ResponseEntity<Hotel> post(Hotel hotel) {
+		val savedHotel = hotelService.save(hotel);
+		return ResponseEntity.ok(savedHotel);
+	}
 }

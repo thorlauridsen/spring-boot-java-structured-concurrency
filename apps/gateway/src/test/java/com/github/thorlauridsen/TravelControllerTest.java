@@ -26,71 +26,71 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @SpringBootTest
 class TravelControllerTest {
 
-    @Autowired
-    private RestTestClient restTestClient;
+	@Autowired
+	private RestTestClient restTestClient;
 
-    @Autowired
-    private JsonMapper jsonMapper;
+	@Autowired
+	private JsonMapper jsonMapper;
 
-    private static final WireMockServer WIREMOCK = new WireMockServer(9561);
+	private static final WireMockServer WIREMOCK = new WireMockServer(9561);
 
-    @BeforeAll
-    static void setupWireMock() {
-        WIREMOCK.start();
-    }
+	@BeforeAll
+	static void setupWireMock() {
+		WIREMOCK.start();
+	}
 
-    @AfterAll
-    static void stopWireMock() {
-        WIREMOCK.stop();
-    }
+	@AfterAll
+	static void stopWireMock() {
+		WIREMOCK.stop();
+	}
 
-    @BeforeEach
-    void resetWireMock() {
-        WIREMOCK.resetAll();
-        setupWireMockStubs();
-    }
+	@BeforeEach
+	void resetWireMock() {
+		WIREMOCK.resetAll();
+		setupWireMockStubs();
+	}
 
-    @Test
-    void get_travel_details_async_success() {
-        val details = restTestClient.get()
-                .uri(TRAVEL_BASE_ENDPOINT + "/async")
-                .accept(MediaType.APPLICATION_JSON)
-                .exchange()
-                .expectStatus().isOk()
-                .expectBody(TravelDetails.class)
-                .returnResult()
-                .getResponseBody();
+	@Test
+	void get_travel_details_async_success() {
+		val details = restTestClient.get()
+			.uri(TRAVEL_BASE_ENDPOINT + "/async")
+			.accept(MediaType.APPLICATION_JSON)
+			.exchange()
+			.expectStatus().isOk()
+			.expectBody(TravelDetails.class)
+			.returnResult()
+			.getResponseBody();
 
-        assertEquals(TravelTestData.travelDetails, details);
-    }
+		assertEquals(TravelTestData.travelDetails, details);
+	}
 
-    @Test
-    void get_travel_details_sync_success() {
-        val details = restTestClient.get()
-                .uri(TRAVEL_BASE_ENDPOINT + "/sync")
-                .accept(MediaType.APPLICATION_JSON)
-                .exchange()
-                .expectStatus().isOk()
-                .expectBody(TravelDetails.class)
-                .returnResult()
-                .getResponseBody();
+	@Test
+	void get_travel_details_sync_success() {
+		val details = restTestClient.get()
+			.uri(TRAVEL_BASE_ENDPOINT + "/sync")
+			.accept(MediaType.APPLICATION_JSON)
+			.exchange()
+			.expectStatus().isOk()
+			.expectBody(TravelDetails.class)
+			.returnResult()
+			.getResponseBody();
 
-        assertEquals(TravelTestData.travelDetails, details);
-    }
+		assertEquals(TravelTestData.travelDetails, details);
+	}
 
-    /// Setup WireMock stubs for the external services.
-    void setupWireMockStubs() {
-        val hotelsJson = jsonMapper.writeValueAsString(TravelTestData.hotels);
-        val flightsJson = jsonMapper.writeValueAsString(TravelTestData.flights);
-        val carsJson = jsonMapper.writeValueAsString(TravelTestData.rentalCars);
+	/// Setup WireMock stubs for the external services.
+	void setupWireMockStubs() {
+		val hotelsJson = jsonMapper.writeValueAsString(TravelTestData.hotels);
+		val flightsJson = jsonMapper.writeValueAsString(TravelTestData.flights);
+		val carsJson = jsonMapper.writeValueAsString(TravelTestData.rentalCars);
 
-        WIREMOCK.stubFor(WireMock.get(urlEqualTo("/hotels"))
-                .willReturn(okJson(hotelsJson)));
+		WIREMOCK.stubFor(WireMock.get(urlEqualTo("/hotels"))
+			.willReturn(okJson(hotelsJson)));
 
-        WIREMOCK.stubFor(WireMock.get(urlEqualTo("/flights"))
-                .willReturn(okJson(flightsJson)));
+		WIREMOCK.stubFor(WireMock.get(urlEqualTo("/flights"))
+			.willReturn(okJson(flightsJson)));
 
-        WIREMOCK.stubFor(WireMock.get(urlEqualTo("/rentalcars"))
-                .willReturn(okJson(carsJson)));
-    }
+		WIREMOCK.stubFor(WireMock.get(urlEqualTo("/rentalcars"))
+			.willReturn(okJson(carsJson)));
+	}
 }

@@ -16,24 +16,24 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class FlightController implements IFlightController {
 
-    private final FlightService flightService;
+	private final FlightService flightService;
 
-    /// Retrieve all flights.
-    ///
-    /// @return [ResponseEntity] with a list of [Flight].
-    @Override
-    public ResponseEntity<List<Flight>> getAll() throws InterruptedException {
-        val list = flightService.findAll();
-        return ResponseEntity.ok(list);
-    }
+	/// Retrieve all flights.
+	///
+	/// @return [ResponseEntity] with a list of [Flight].
+	@Override
+	public ResponseEntity<List<Flight>> getAll() throws InterruptedException {
+		val list = flightService.findAll();
+		return ResponseEntity.ok(list);
+	}
 
-    /// Save a flight.
-    ///
-    /// @param flight Flight to save.
-    /// @return [ResponseEntity] with the saved [Flight].
-    @Override
-    public ResponseEntity<Flight> post(Flight flight) {
-        val savedFlight = flightService.save(flight);
-        return ResponseEntity.ok(savedFlight);
-    }
+	/// Save a flight.
+	///
+	/// @param flight Flight to save.
+	/// @return [ResponseEntity] with the saved [Flight].
+	@Override
+	public ResponseEntity<Flight> post(Flight flight) {
+		val savedFlight = flightService.save(flight);
+		return ResponseEntity.ok(savedFlight);
+	}
 }

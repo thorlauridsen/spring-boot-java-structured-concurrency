@@ -8,12 +8,14 @@ import java.util.List;
 /// This interface makes it easier to swap out the implementation of the repository if needed.
 public interface IFlightRepo {
 
-    /// Save a flight to the database.
-    /// @param flight Flight to save.
-    /// @return Flight retrieved from database.
-    Flight save(Flight flight);
+	/// Save a flight to the database.
+	///
+	/// @param flight Flight to save.
+	/// @return Flight retrieved from database.
+	Flight save(Flight flight);
 
-    /// Get all flights from the database.
-    /// @return List of Flight
-    List<Flight> findAll();
+	/// Get all flights from the database.
+	///
+	/// @return List of Flight
+	List<Flight> findAll();
 }

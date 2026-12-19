@@ -8,12 +8,14 @@ import java.util.List;
 /// This interface makes it easier to swap out the implementation of the repository if needed.
 public interface IRentalCarRepo {
 
-    /// Save a rental car to the database.
-    /// @param rentalCar RentalCar to save.
-    /// @return RentalCar retrieved from database.
-    RentalCar save(RentalCar rentalCar);
+	/// Save a rental car to the database.
+	///
+	/// @param rentalCar RentalCar to save.
+	/// @return RentalCar retrieved from database.
+	RentalCar save(RentalCar rentalCar);
 
-    /// Get all rental cars from the database.
-    /// @return List of RentalCar
-    List<RentalCar> findAll();
+	/// Get all rental cars from the database.
+	///
+	/// @return List of RentalCar
+	List<RentalCar> findAll();
 }

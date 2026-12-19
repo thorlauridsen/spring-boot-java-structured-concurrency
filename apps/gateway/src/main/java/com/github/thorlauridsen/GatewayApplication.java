@@ -11,11 +11,11 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 /// properties from application.yml to the [GatewayConfig] class.
 @SpringBootApplication
 @EnableConfigurationProperties(
-        GatewayConfig.class
+	GatewayConfig.class
 )
 public class GatewayApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(GatewayApplication.class, args);
-    }
+	static void main(String[] args) {
+		SpringApplication.run(GatewayApplication.class, args);
+	}
 }

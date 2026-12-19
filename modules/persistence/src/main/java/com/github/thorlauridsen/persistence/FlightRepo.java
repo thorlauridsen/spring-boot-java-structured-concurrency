@@ -21,50 +21,50 @@ import org.springframework.stereotype.Repository;
 @Slf4j
 public class FlightRepo implements IFlightRepo {
 
-    private final FlightJpaRepo jpaRepo;
+	private final FlightJpaRepo jpaRepo;
 
-    /// Save a flight.
-    /// This will create a new [FlightEntity] and save it to the database.
-    ///
-    /// @param flight Input object for creating a flight.
-    /// @return [Flight] model class.
-    @Override
-    public Flight save(Flight flight) {
-        log.info("Saving flight with number: {}", flight.flightNumber());
+	/// Save a flight.
+	/// This will create a new [FlightEntity] and save it to the database.
+	///
+	/// @param flight Input object for creating a flight.
+	/// @return [Flight] model class.
+	@Override
+	public Flight save(Flight flight) {
+		log.info("Saving flight with number: {}", flight.flightNumber());
 
-        val entity = new FlightEntity(
-                flight.flightNumber(),
-                flight.airline(),
-                flight.origin(),
-                flight.destination()
-        );
-        val saved = jpaRepo.save(entity);
+		val entity = new FlightEntity(
+			flight.flightNumber(),
+			flight.airline(),
+			flight.origin(),
+			flight.destination()
+		);
+		val saved = jpaRepo.save(entity);
 
-        log.info("Flight saved with id: {}", saved.getId());
+		log.info("Flight saved with id: {}", saved.getId());
 
-        return new Flight(
-                saved.getFlightNumber(),
-                saved.getAirline(),
-                saved.getOrigin(),
-                saved.getDestination()
-        );
-    }
+		return new Flight(
+			saved.getFlightNumber(),
+			saved.getAirline(),
+			saved.getOrigin(),
+			saved.getDestination()
+		);
+	}
 
-    /// Find all flights.
-    /// This method will convert the list of [FlightEntity] to a list of [Flight] models.
-    ///
-    /// @return List of [Flight] model classes.
-    @Override
-    public List<Flight> findAll() {
-        log.info("Fetching all flights");
+	/// Find all flights.
+	/// This method will convert the list of [FlightEntity] to a list of [Flight] models.
+	///
+	/// @return List of [Flight] model classes.
+	@Override
+	public List<Flight> findAll() {
+		log.info("Fetching all flights");
 
-        return jpaRepo.findAll().stream()
-                .map(entity -> new Flight(
-                        entity.getFlightNumber(),
-                        entity.getAirline(),
-                        entity.getOrigin(),
-                        entity.getDestination()
-                ))
-                .toList();
-    }
+		return jpaRepo.findAll().stream()
+			.map(entity -> new Flight(
+				entity.getFlightNumber(),
+				entity.getAirline(),
+				entity.getOrigin(),
+				entity.getDestination()
+			))
+			.toList();
+	}
 }

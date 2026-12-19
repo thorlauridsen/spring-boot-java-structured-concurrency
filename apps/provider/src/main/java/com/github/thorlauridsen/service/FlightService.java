@@ -16,28 +16,28 @@ import org.springframework.stereotype.Service;
 @Service
 public class FlightService {
 
-    private final IFlightRepo flightRepo;
+	private final IFlightRepo flightRepo;
 
-    /// Save a flight.
-    ///
-    /// @param flight [Flight] to save.
-    /// @return [Flight] retrieved from database.
-    public Flight save(Flight flight) {
-        log.info("Saving flight {} to database...", flight);
-        return flightRepo.save(flight);
-    }
+	/// Save a flight.
+	///
+	/// @param flight [Flight] to save.
+	/// @return [Flight] retrieved from database.
+	public Flight save(Flight flight) {
+		log.info("Saving flight {} to database...", flight);
+		return flightRepo.save(flight);
+	}
 
-    /// Get all flights.
-    /// This function has an artificial delay of 2000ms to simulate a slow response.
-    ///
-    /// @return List of [Flight].
-    public List<Flight> findAll() throws InterruptedException {
-        log.info("Retrieving all flights from database...");
+	/// Get all flights.
+	/// This function has an artificial delay of 2000ms to simulate a slow response.
+	///
+	/// @return List of [Flight].
+	public List<Flight> findAll() throws InterruptedException {
+		log.info("Retrieving all flights from database...");
 
-        val flights = flightRepo.findAll();
-        Thread.sleep(2000);
+		val flights = flightRepo.findAll();
+		Thread.sleep(2000);
 
-        log.info("Found {} flights", flights.size());
-        return flights;
-    }
+		log.info("Found {} flights", flights.size());
+		return flights;
+	}
 }

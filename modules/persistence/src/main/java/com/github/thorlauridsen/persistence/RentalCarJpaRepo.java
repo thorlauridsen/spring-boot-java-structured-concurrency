@@ -7,4 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 /// This is a JPA repository for the [RentalCarEntity].
 /// It extends the [JpaRepository] interface which allows us to easily define CRUD methods.
 public interface RentalCarJpaRepo extends JpaRepository<RentalCarEntity, UUID> {
+
 }

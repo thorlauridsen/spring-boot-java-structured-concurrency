@@ -22,32 +22,32 @@ import static com.github.thorlauridsen.controller.BaseEndpoint.RENTAL_CAR_BASE_E
 @RequestMapping(RENTAL_CAR_BASE_ENDPOINT)
 public interface IRentalCarController {
 
-    /// Retrieve all rental cars.
-    ///
-    /// @return [ResponseEntity] with a list of [RentalCar].
-    @GetMapping
-    @Operation(
-            summary = "Retrieve all rental cars",
-            description = "Retrieve all rental cars"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Successfully retrieved rental cars"
-    )
-    ResponseEntity<List<RentalCar>> getAll() throws InterruptedException;
+	/// Retrieve all rental cars.
+	///
+	/// @return [ResponseEntity] with a list of [RentalCar].
+	@GetMapping
+	@Operation(
+		summary = "Retrieve all rental cars",
+		description = "Retrieve all rental cars"
+	)
+	@ApiResponse(
+		responseCode = "200",
+		description = "Successfully retrieved rental cars"
+	)
+	ResponseEntity<List<RentalCar>> getAll() throws InterruptedException;
 
-    /// Save a rental car.
-    ///
-    /// @param rentalCar RentalCar to save.
-    /// @return [ResponseEntity] with the saved [RentalCar].
-    @PostMapping
-    @Operation(
-            summary = "Save a rental car",
-            description = "Save a rental car"
-    )
-    @ApiResponse(
-            responseCode = "201",
-            description = "Rental car successfully created"
-    )
-    ResponseEntity<RentalCar> post(@Valid @RequestBody RentalCar rentalCar);
+	/// Save a rental car.
+	///
+	/// @param rentalCar RentalCar to save.
+	/// @return [ResponseEntity] with the saved [RentalCar].
+	@PostMapping
+	@Operation(
+		summary = "Save a rental car",
+		description = "Save a rental car"
+	)
+	@ApiResponse(
+		responseCode = "201",
+		description = "Rental car successfully created"
+	)
+	ResponseEntity<RentalCar> post(@Valid @RequestBody RentalCar rentalCar);
 }

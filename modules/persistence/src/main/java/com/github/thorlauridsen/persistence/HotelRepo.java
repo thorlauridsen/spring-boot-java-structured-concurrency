@@ -21,43 +21,43 @@ import org.springframework.stereotype.Repository;
 @Slf4j
 public class HotelRepo implements IHotelRepo {
 
-    private final HotelJpaRepo jpaRepo;
+	private final HotelJpaRepo jpaRepo;
 
-    /// Save a hotel.
-    /// This will create a new [HotelEntity] and save it to the database.
-    ///
-    /// @param hotel Input object for creating a hotel.
-    /// @return [Hotel] model class.
-    @Override
-    public Hotel save(Hotel hotel) {
-        log.info("Saving hotel with name: {}", hotel.name());
+	/// Save a hotel.
+	/// This will create a new [HotelEntity] and save it to the database.
+	///
+	/// @param hotel Input object for creating a hotel.
+	/// @return [Hotel] model class.
+	@Override
+	public Hotel save(Hotel hotel) {
+		log.info("Saving hotel with name: {}", hotel.name());
 
-        val entity = new HotelEntity(hotel.name(), hotel.location(), hotel.rating());
-        val saved = jpaRepo.save(entity);
+		val entity = new HotelEntity(hotel.name(), hotel.location(), hotel.rating());
+		val saved = jpaRepo.save(entity);
 
-        log.info("Hotel saved with id: {}", saved.getId());
+		log.info("Hotel saved with id: {}", saved.getId());
 
-        return new Hotel(
-                saved.getName(),
-                saved.getLocation(),
-                saved.getRating()
-        );
-    }
+		return new Hotel(
+			saved.getName(),
+			saved.getLocation(),
+			saved.getRating()
+		);
+	}
 
-    /// Find all hotels.
-    /// This method will convert the list of [HotelEntity] to a list of [Hotel] models.
-    ///
-    /// @return List of [Hotel] model classes.
-    @Override
-    public List<Hotel> findAll() {
-        log.info("Fetching all hotels");
+	/// Find all hotels.
+	/// This method will convert the list of [HotelEntity] to a list of [Hotel] models.
+	///
+	/// @return List of [Hotel] model classes.
+	@Override
+	public List<Hotel> findAll() {
+		log.info("Fetching all hotels");
 
-        return jpaRepo.findAll().stream()
-                .map(entity -> new Hotel(
-                        entity.getName(),
-                        entity.getLocation(),
-                        entity.getRating()
-                ))
-                .toList();
-    }
+		return jpaRepo.findAll().stream()
+			.map(entity -> new Hotel(
+				entity.getName(),
+				entity.getLocation(),
+				entity.getRating()
+			))
+			.toList();
+	}
 }

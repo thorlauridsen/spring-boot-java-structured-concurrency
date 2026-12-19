@@ -16,23 +16,23 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class TravelController implements ITravelController {
 
-    private final TravelService travelService;
+	private final TravelService travelService;
 
-    /// Retrieves travel details asynchronously.
-    ///
-    /// @return [ResponseEntity] with [TravelDetails].
-    @Override
-    public ResponseEntity<TravelDetails> getAsync() throws InterruptedException {
-        val details = travelService.getAsync();
-        return ResponseEntity.ok(details);
-    }
+	/// Retrieves travel details asynchronously.
+	///
+	/// @return [ResponseEntity] with [TravelDetails].
+	@Override
+	public ResponseEntity<TravelDetails> getAsync() throws InterruptedException {
+		val details = travelService.getAsync();
+		return ResponseEntity.ok(details);
+	}
 
-    /// Retrieves travel details synchronously.
-    ///
-    /// @return [ResponseEntity] with [TravelDetails].
-    @Override
-    public ResponseEntity<TravelDetails> getSync() {
-        val details = travelService.getSync();
-        return ResponseEntity.ok(details);
-    }
+	/// Retrieves travel details synchronously.
+	///
+	/// @return [ResponseEntity] with [TravelDetails].
+	@Override
+	public ResponseEntity<TravelDetails> getSync() {
+		val details = travelService.getSync();
+		return ResponseEntity.ok(details);
+	}
 }

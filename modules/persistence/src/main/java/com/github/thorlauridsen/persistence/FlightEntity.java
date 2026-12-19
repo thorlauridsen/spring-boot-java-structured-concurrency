@@ -17,32 +17,32 @@ import lombok.NoArgsConstructor;
 @Table(name = "flight")
 public class FlightEntity {
 
-    @Id
-    @GeneratedValue
-    private UUID id;
+	@Id
+	@GeneratedValue
+	private UUID id;
 
-    @Column(nullable = false)
-    private String flightNumber;
+	@Column(nullable = false)
+	private String flightNumber;
 
-    @Column(nullable = false)
-    private String airline;
+	@Column(nullable = false)
+	private String airline;
 
-    @Column(nullable = false)
-    private String origin;
+	@Column(nullable = false)
+	private String origin;
 
-    @Column(nullable = false)
-    private String destination;
+	@Column(nullable = false)
+	private String destination;
 
-    /// Constructor for flight.
-    ///
-    /// @param flightNumber Flight number.
-    /// @param airline Airline of the flight.
-    /// @param origin Origin airport.
-    /// @param destination Destination airport.
-    public FlightEntity(String flightNumber, String airline, String origin, String destination) {
-        this.flightNumber = flightNumber;
-        this.airline = airline;
-        this.origin = origin;
-        this.destination = destination;
-    }
+	/// Constructor for flight.
+	///
+	/// @param flightNumber Flight number.
+	/// @param airline      Airline of the flight.
+	/// @param origin       Origin airport.
+	/// @param destination  Destination airport.
+	public FlightEntity(String flightNumber, String airline, String origin, String destination) {
+		this.flightNumber = flightNumber;
+		this.airline = airline;
+		this.origin = origin;
+		this.destination = destination;
+	}
 }

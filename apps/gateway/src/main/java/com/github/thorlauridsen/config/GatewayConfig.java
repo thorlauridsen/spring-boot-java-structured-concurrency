@@ -9,6 +9,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "gateway.settings")
 public class GatewayConfig {
 
-    /// URL of the target service.
-    private final String targetUrl;
+	/// URL of the target service.
+	private final String targetUrl;
 }

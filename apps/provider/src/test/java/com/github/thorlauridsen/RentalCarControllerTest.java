@@ -34,56 +34,56 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class RentalCarControllerTest {
 
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
+	@Container
+	@ServiceConnection
+	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
 
-    @Autowired
-    private RestTestClient restTestClient;
+	@Autowired
+	private RestTestClient restTestClient;
 
-    @Autowired
-    private JsonMapper jsonMapper;
+	@Autowired
+	private JsonMapper jsonMapper;
 
-    @Test
-    @Order(1)
-    void getAllRentalCars_success() {
+	@Test
+	@Order(1)
+	void getAllRentalCars_success() {
 
-        val typeReference = new ParameterizedTypeReference<@NotNull List<RentalCar>>() {
-        };
+		val typeReference = new ParameterizedTypeReference<@NotNull List<RentalCar>>() {
+		};
 
-        val rentalCars = restTestClient.get()
-                .uri(RENTAL_CAR_BASE_ENDPOINT)
-                .accept(MediaType.APPLICATION_JSON)
-                .exchange()
-                .expectStatus().isOk()
-                .expectBody(typeReference)
-                .returnResult()
-                .getResponseBody();
+		val rentalCars = restTestClient.get()
+			.uri(RENTAL_CAR_BASE_ENDPOINT)
+			.accept(MediaType.APPLICATION_JSON)
+			.exchange()
+			.expectStatus().isOk()
+			.expectBody(typeReference)
+			.returnResult()
+			.getResponseBody();
 
-        assertNotNull(rentalCars);
-        assertEquals(3, rentalCars.size());
-    }
+		assertNotNull(rentalCars);
+		assertEquals(3, rentalCars.size());
+	}
 
-    @Test
-    @Order(2)
-    void saveRentalCar_success() {
+	@Test
+	@Order(2)
+	void saveRentalCar_success() {
 
-        val rentalCar = new RentalCar("New Company", "New Model", "New Location");
-        val json = jsonMapper.writeValueAsString(rentalCar);
+		val rentalCar = new RentalCar("New Company", "New Model", "New Location");
+		val json = jsonMapper.writeValueAsString(rentalCar);
 
-        val saved = restTestClient.post()
-                .uri(RENTAL_CAR_BASE_ENDPOINT)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(json)
-                .exchange()
-                .expectStatus().isOk()
-                .expectBody(RentalCar.class)
-                .returnResult()
-                .getResponseBody();
+		val saved = restTestClient.post()
+			.uri(RENTAL_CAR_BASE_ENDPOINT)
+			.contentType(MediaType.APPLICATION_JSON)
+			.body(json)
+			.exchange()
+			.expectStatus().isOk()
+			.expectBody(RentalCar.class)
+			.returnResult()
+			.getResponseBody();
 
-        assertNotNull(saved);
-        assertEquals(rentalCar.carModel(), saved.carModel());
-        assertEquals(rentalCar.company(), saved.company());
-        assertEquals(rentalCar.location(), saved.location());
-    }
+		assertNotNull(saved);
+		assertEquals(rentalCar.carModel(), saved.carModel());
+		assertEquals(rentalCar.company(), saved.company());
+		assertEquals(rentalCar.location(), saved.location());
+	}
 }

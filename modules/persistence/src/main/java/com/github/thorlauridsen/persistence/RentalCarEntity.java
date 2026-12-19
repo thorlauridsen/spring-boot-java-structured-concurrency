@@ -17,27 +17,27 @@ import lombok.NoArgsConstructor;
 @Table(name = "rental_car")
 public class RentalCarEntity {
 
-    @Id
-    @GeneratedValue
-    private UUID id;
+	@Id
+	@GeneratedValue
+	private UUID id;
 
-    @Column(nullable = false)
-    private String company;
+	@Column(nullable = false)
+	private String company;
 
-    @Column(nullable = false)
-    private String carModel;
+	@Column(nullable = false)
+	private String carModel;
 
-    @Column(nullable = false)
-    private String location;
+	@Column(nullable = false)
+	private String location;
 
-    /// Constructor for rental car.
-    ///
-    /// @param company Company renting out the car.
-    /// @param carModel Model of the car.
-    /// @param location Location of the car.
-    public RentalCarEntity(String company, String carModel, String location) {
-        this.company = company;
-        this.carModel = carModel;
-        this.location = location;
-    }
+	/// Constructor for rental car.
+	///
+	/// @param company  Company renting out the car.
+	/// @param carModel Model of the car.
+	/// @param location Location of the car.
+	public RentalCarEntity(String company, String carModel, String location) {
+		this.company = company;
+		this.carModel = carModel;
+		this.location = location;
+	}
 }

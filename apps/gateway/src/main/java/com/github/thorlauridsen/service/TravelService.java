@@ -35,77 +35,77 @@ import org.springframework.web.client.RestClient;
 @Slf4j
 public class TravelService {
 
-    private final RestClient restClient;
+	private final RestClient restClient;
 
-    /// Get travel details synchronously.
-    ///
-    /// @return [TravelDetails] containing the fetched data.
-    public TravelDetails getSync() {
+	/// Get travel details synchronously.
+	///
+	/// @return [TravelDetails] containing the fetched data.
+	public TravelDetails getSync() {
 
-        log.info("Fetching travel details synchronously");
-        val start = OffsetDateTime.now();
+		log.info("Fetching travel details synchronously");
+		val start = OffsetDateTime.now();
 
-        val flights = fetchList("/flights", Flight.class);
-        val hotels = fetchList("/hotels", Hotel.class);
-        val rentalCars = fetchList("/rentalcars", RentalCar.class);
+		val flights = fetchList("/flights", Flight.class);
+		val hotels = fetchList("/hotels", Hotel.class);
+		val rentalCars = fetchList("/rentalcars", RentalCar.class);
 
-        val details = new TravelDetails(flights, hotels, rentalCars);
+		val details = new TravelDetails(flights, hotels, rentalCars);
 
-        val duration = Duration.between(start, OffsetDateTime.now());
-        log.info("Fetched travel details in {} ms", duration.toMillis());
+		val duration = Duration.between(start, OffsetDateTime.now());
+		log.info("Fetched travel details in {} ms", duration.toMillis());
 
-        return details;
-    }
+		return details;
+	}
 
-    /// Get travel details asynchronously.
-    ///
-    /// This will initiate three asynchronous requests
-    /// to fetch data from the three different endpoints.
-    /// The requests will be executed concurrently using [StructuredTaskScope].
-    ///
-    /// @return [TravelDetails] containing the fetched data.
-    public TravelDetails getAsync() throws InterruptedException {
+	/// Get travel details asynchronously.
+	///
+	/// This will initiate three asynchronous requests
+	/// to fetch data from the three different endpoints.
+	/// The requests will be executed concurrently using [StructuredTaskScope].
+	///
+	/// @return [TravelDetails] containing the fetched data.
+	public TravelDetails getAsync() throws InterruptedException {
 
-        log.info("Fetching travel details asynchronously");
-        val start = OffsetDateTime.now();
+		log.info("Fetching travel details asynchronously");
+		val start = OffsetDateTime.now();
 
-        try (val scope = StructuredTaskScope.open()) {
+		try (val scope = StructuredTaskScope.open()) {
 
-            val flightsTask = scope.fork(() -> fetchList("/flights", Flight.class));
-            val hotelsTask = scope.fork(() -> fetchList("/hotels", Hotel.class));
-            val carsTask = scope.fork(() -> fetchList("/rentalcars", RentalCar.class));
+			val flightsTask = scope.fork(() -> fetchList("/flights", Flight.class));
+			val hotelsTask = scope.fork(() -> fetchList("/hotels", Hotel.class));
+			val carsTask = scope.fork(() -> fetchList("/rentalcars", RentalCar.class));
 
-            scope.join();
+			scope.join();
 
-            val details = new TravelDetails(
-                    flightsTask.get(),
-                    hotelsTask.get(),
-                    carsTask.get()
-            );
+			val details = new TravelDetails(
+				flightsTask.get(),
+				hotelsTask.get(),
+				carsTask.get()
+			);
 
-            val duration = Duration.between(start, OffsetDateTime.now());
-            log.info("Fetched travel details in {} ms", duration.toMillis());
+			val duration = Duration.between(start, OffsetDateTime.now());
+			log.info("Fetched travel details in {} ms", duration.toMillis());
 
-            return details;
-        }
-    }
+			return details;
+		}
+	}
 
-    /// Generic method to fetch a list of elements from a given path using [RestClient].
-    ///
-    /// @param path        The path to fetch the data from.
-    /// @param elementType The type of the elements in the list.
-    /// @param <T>         The type of the elements in the list.
-    /// @return List of elements of type T.
-    private <T> List<T> fetchList(String path, Class<T> elementType) {
-        log.info("Executing request HTTP GET {}", path);
+	/// Generic method to fetch a list of elements from a given path using [RestClient].
+	///
+	/// @param path        The path to fetch the data from.
+	/// @param elementType The type of the elements in the list.
+	/// @param <T>         The type of the elements in the list.
+	/// @return List of elements of type T.
+	private <T> List<T> fetchList(String path, Class<T> elementType) {
+		log.info("Executing request HTTP GET {}", path);
 
-        ParameterizedTypeReference<List<T>> listType = ParameterizedTypeReference.forType(
-                ResolvableType.forClassWithGenerics(List.class, elementType).getType()
-        );
+		ParameterizedTypeReference<List<T>> listType = ParameterizedTypeReference.forType(
+			ResolvableType.forClassWithGenerics(List.class, elementType).getType()
+		);
 
-        return restClient.get()
-                .uri(path)
-                .retrieve()
-                .body(listType);
-    }
+		return restClient.get()
+			.uri(path)
+			.retrieve()
+			.body(listType);
+	}
 }
